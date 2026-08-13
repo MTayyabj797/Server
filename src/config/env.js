@@ -19,7 +19,7 @@ const env = {
   nodeEnv: process.env.NODE_ENV || "development",
   port: asNumber(process.env.PORT, 5000),
   mongoUri: process.env.MONGODB_URI || "mongodb+srv://tayyabarshad91018_db_user:RBsuhMC0DSwmwsXv@database.r65fce8.mongodb.net/",
-  corsOrigins: splitList(process.env.CORS_ORIGIN, ["http://localhost:5173"]),
+  corsOrigins: splitList(process.env.CORS_ORIGIN || process.env.CORS_ORIGINS,["http://localhost:5173"]),
   accessTokenSecret:
     process.env.JWT_ACCESS_SECRET || "replace-this-access-secret-before-production",
   refreshTokenSecret:
