@@ -47,6 +47,7 @@ const manualCash = {
 const createBankAccount = {
   body: z.object({
     bank_name: nonEmptyString.max(120),
+    title: nonEmptyString.max(120), 
     account_number: nonEmptyString.max(80),
     current_balance: z.coerce.number().finite().min(0).optional().default(0),
     status: z.enum(["active", "inactive"]).optional().default("active"),
